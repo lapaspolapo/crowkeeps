@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Crow Keeps: checked quotes, ready for your draft</title>
-<meta name="description" content="Photograph a passage in a printed book. Crow Keeps holds the exact words, the edition and the page, filed under the piece you are writing.">
+<title>Crow Keeps: sort your notes and quotes until the book makes sense</title>
+<meta name="description" content="Write notes and photograph quotes while you read, then sort them into boxes until the book makes sense. What you end up with is your own summary.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Crow Keeps: checked quotes, ready for your draft">
-<meta property="og:description" content="Photograph a passage in a printed book. Crow Keeps holds the exact words, the edition and the page, filed under the piece you are writing.">
+<meta property="og:title" content="Crow Keeps: sort your notes and quotes until the book makes sense">
+<meta property="og:description" content="Write notes and photograph quotes while you read, then sort them into boxes until the book makes sense. What you end up with is your own summary.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crowkeeps.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='%231c2030'/%3E%3Cpath d='M22 8 39 13 23 19Z' fill='%231c2030'/%3E%3Ccircle cx='17' cy='11' r='2' fill='%23f8f9fb'/%3E%3C/svg%3E">
@@ -26,9 +26,8 @@
     --card-top: oklch(62% 0.17 20);
     --card-edge: oklch(87% 0.012 90);
     --card-shadow: oklch(21% 0.02 262 / 0.09);
-    --stamp: oklch(52% 0.2 27);
     /* ponytail: faces already on the reader's device, so the page makes no font request.
-       The page is set like a book; the card is typed, as index cards were. */
+       The page is set like a book. On the card, the book's words are typed and the reader's are in italic. */
     --book: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
     --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
     --measure: 34rem;
@@ -38,7 +37,7 @@
     :root {
       --paper: #f8fafc; --ink: #131822; --ink-soft: #474d58; --ink-hover: #2a3040; --wash: #eaecf0;
       --rule: #cdd1d8; --card: #fdfcf6; --card-line: #abc9df; --card-top: #d4575d; --card-edge: #d9d6cc;
-      --card-shadow: rgba(19, 24, 34, 0.09); --stamp: #c2181d;
+      --card-shadow: rgba(19, 24, 34, 0.09);
     }
   }
   * { box-sizing: border-box; }
@@ -66,7 +65,7 @@
     align-items: start;
     padding-block: clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
   }
-  h1 { margin: 0; font-weight: 500; font-size: clamp(2.3rem, 5.6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { margin: 0; font-weight: 500; font-size: clamp(2.2rem, 5.4vw, 3.1rem); line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
   .pitch p { margin: 1.4rem 0 0; }
   .btn {
     display: inline-block;
@@ -81,42 +80,34 @@
     cursor: pointer;
   }
   .btn:hover { background: var(--ink-hover); }
-  .small, .card figcaption, footer { font-size: 0.95rem; color: var(--ink-soft); }
+  .small, .box figcaption, footer { font-size: 0.95rem; color: var(--ink-soft); }
   .pitch .small { margin-top: 0.9rem; }
 
-  /* The one picture on the page: a quote as a typed index card. */
-  .card { margin: 0.5rem 0 0; }
-  .card-face {
+  /* The one picture on the page: one box of a reader's notes, as an index card. */
+  .box { margin: 0.5rem 0 0; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.1rem; padding: 0; list-style: none; font-size: 0.85rem; line-height: 1.2; }
+  .boxes li { padding: 0.35rem 0.7rem; border: 1px solid var(--ink-soft); border-radius: 999px; color: var(--ink-soft); white-space: nowrap; }
+  .boxes .open { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .box-card {
     position: relative;
-    padding: 3.25rem 1.3rem 1.5rem 1.7rem;
-    font: 0.96rem/1.7rem var(--typed);
+    margin: 0;
+    padding: 3.25rem 1.3rem 1.5rem 2.6rem;
+    list-style: none;
     background:
       linear-gradient(var(--card-top), var(--card-top)) 0 2.55rem / 100% 1.5px no-repeat,
       repeating-linear-gradient(transparent 0 calc(1.7rem - 1px), var(--card-line) calc(1.7rem - 1px) 1.7rem) 0 2.9rem / 100% calc(100% - 2.9rem) no-repeat,
       var(--card);
     box-shadow: 0 0 0 1px var(--card-edge), 0.3rem 0.45rem 0 -0.05rem var(--card-shadow);
-    transform: rotate(1.4deg);
+    transform: rotate(1.2deg);
   }
-  .card p, .card blockquote { margin: 0; }
-  .filed { position: absolute; top: 0.8rem; left: 1.7rem; right: 1.3rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cite { margin-top: 1.7rem !important; }
-  .stamp {
-    display: inline-block;
-    margin: 1.7rem 0 0 -0.2rem !important;
-    padding: 0 0.6rem;
-    border: 2px solid currentColor;
-    color: var(--stamp);
-    font-weight: 700;
-    font-size: clamp(0.68rem, 3.4vw, 0.8rem);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    opacity: 0.86;
-    transform: rotate(-3.5deg);
-    filter: url(#worn);
-  }
-  .thought { position: relative; top: -0.4rem; margin-top: 1.7rem !important; font-family: var(--book); font-style: italic; font-size: 1rem; color: var(--ink-soft); }
-  .card figcaption { margin-top: 1.4rem; }
+  .box-card::before { content: attr(data-name); position: absolute; top: 0.8rem; left: 2.6rem; right: 1.3rem; font: 0.82rem/1.7rem var(--typed); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .box-card li { position: relative; margin-bottom: 1.7rem; line-height: 1.7rem; }
+  .box-card li:last-child { margin-bottom: 0; }
+  /* The grip a reader drags a note by. */
+  .box-card li::before { content: ""; position: absolute; left: -1.55rem; top: 0.55rem; width: 0.8rem; height: 0.6rem; border-block: 2px solid var(--card-line); background: linear-gradient(var(--card-line), var(--card-line)) center / 100% 2px no-repeat; }
+  .quote { font-family: var(--typed); font-size: 0.96rem; }
+  .note { position: relative; top: -0.35rem; font-style: italic; color: var(--ink-soft); }
+  .box figcaption { margin-top: 1.4rem; }
 
   .text { max-width: var(--measure); padding-block: clamp(1.8rem, 4.5vw, 2.8rem); border-top: 1px solid var(--rule); }
   h2 { margin: 0 0 0.7rem; font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
@@ -141,15 +132,11 @@
 
   @media (max-width: 54rem) {
     .top { grid-template-columns: minmax(0, var(--measure)); }
-    .card { max-width: 24rem; }
+    .box { max-width: 24rem; }
   }
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <filter id="worn"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2"/></filter>
-</svg>
 
 <header class="mast wrap">
   <span class="mark">
@@ -161,38 +148,43 @@
 <main class="wrap">
   <div class="top">
     <div class="pitch">
-      <h1>Checked quotes, ready for your draft.</h1>
-      <p>Crow Keeps is for writers who quote printed books. You mark a passage in a paper book, and weeks later, when you're drafting, the book is back at the library. Crow Keeps holds the exact words, the edition and the page, filed under the piece they're for.</p>
+      <h1>Sort your notes and quotes until the book makes sense.</h1>
+      <p>Crow Keeps is for people who take notes while they read. You write comments in your own words and photograph the passages you want to quote. Later you rearrange them, sort them and group them, and that's how you come to understand the book and remember it. What you end up with is your own summary.</p>
       <a class="btn" href="#reserve">Reserve with a $7 deposit</a>
       <p class="small">It isn't built yet. If it isn't ready within 90 days of your deposit, you get the $7 back without asking.</p>
     </div>
 
-    <figure class="card">
-      <div class="card-face">
-        <p class="filed">Draft: On paying attention</p>
-        <blockquote>&ldquo;Books are the treasured wealth of the world and the fit inheritance of generations and nations.&rdquo;</blockquote>
-        <p class="cite">Henry David Thoreau, Walden. Sample Press paperback, 2004, p.&nbsp;72.</p>
-        <p class="stamp">Checked against the page</p>
-        <p class="thought">My note: open the section on rereading with this.</p>
-      </div>
-      <figcaption>An example card. The edition and the page number are sample values.</figcaption>
+    <figure class="box">
+      <ul class="boxes" aria-label="Boxes for this book">
+        <li>Unsorted 4</li>
+        <li class="open">Living deliberately 4</li>
+        <li>What things cost 5</li>
+        <li>+ New</li>
+      </ul>
+      <ul class="box-card" data-name="Living deliberately" aria-label="Notes in the box Living deliberately">
+        <li class="quote">&ldquo;I went to the woods because I wished to live deliberately, to front only the essential facts of life&hellip;&rdquo;</li>
+        <li class="note">He wants fewer things between himself and the day.</li>
+        <li class="quote">&ldquo;Our life is frittered away by detail.&rdquo;</li>
+        <li class="note">Start my summary here.</li>
+      </ul>
+      <figcaption>An example: one box from a reader's notes on Walden. The typed lines are Thoreau's words, and the italic ones are the reader's.</figcaption>
     </figure>
   </div>
 
   <section class="text">
     <h2>How it works</h2>
     <ol class="steps">
-      <li>Photograph the passage: point your phone at the page and choose the lines you want.</li>
-      <li>The words appear beside your photo. Check them once, fix what the scan got wrong, and add the edition and the page.</li>
-      <li>File the quote under the draft it's for, with your own note on why you kept it.</li>
-      <li>When you write, copy the quote with its reference. You won't need the book again.</li>
+      <li>Write notes in your own words while you read.</li>
+      <li>When you want the book's own words, photograph the page and choose the lines. They come in as a quote you can correct.</li>
+      <li>Later, drag notes and quotes into boxes you name, and put each box in the order that makes sense to you.</li>
+      <li>Read a box back when you want the argument again. Together the boxes are your own summary of the book.</li>
     </ol>
   </section>
 
   <section class="text" id="reserve">
     <h2>Reserve a place</h2>
-    <p>Crow Keeps isn't built yet, and we're taking deposits to decide whether to build it. It will cost $7 a month. A refundable $7 deposit reserves your place and becomes your first month.</p>
-    <ul class="promise" id="terms">
+    <p>Crow Keeps isn't built yet, and we're taking deposits to decide whether to build it. The sorting already works in Lapas Po Lapo, the reading app we make in Lithuania, and Crow Keeps would be that tool on its own, in English. It will cost $7 a month. A refundable $7 deposit reserves your place and becomes your first month.</p>
+    <ul class="promise">
       <li>If we go ahead, Crow Keeps will be ready within 90 days of your deposit. If we don't, or we're late, we refund the $7 without being asked.</li>
       <li>If you want it back sooner, write to <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a> and we'll refund it.</li>
     </ul>
