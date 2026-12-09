@@ -63,7 +63,6 @@
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .btn:hover { transform: translateY(-2px); }
-  .btn[aria-disabled="true"] { opacity: 0.6; cursor: default; transform: none; }
   .aside { margin: 1rem 0 0; font-size: 0.98rem; color: var(--ink-soft); }
 
   /* The one picture on the page: a quote as an index card. */
@@ -181,12 +180,11 @@
       <div>
         <h2>$7 a month. Not ready yet.</h2>
         <p>Crow Keeps is being built. A refundable $7 deposit reserves your place and becomes your first month.</p>
-        <!-- When the Stripe Payment Link exists: add href="https://buy.stripe.com/..." , remove aria-disabled, and set the text to "Reserve with a $7 deposit". -->
-        <a class="btn" id="deposit" aria-disabled="true">Deposits open soon</a>
+        <a class="btn" id="deposit" href="https://buy.stripe.com/fZu28sepe6L22Bl8TLf3a00">Reserve with a $7 deposit</a>
         <ul class="terms" id="terms">
           <li>Ready within 90 days of your deposit, or we refund it without being asked.</li>
           <li>Want it back sooner? Write to <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a> and we refund it.</li>
-          <li>Stripe takes the payment. We never see your card number.</li>
+          <li>Stripe takes the payment, under our company name, Lapas Po Lapo. We never see your card number.</li>
         </ul>
       </div>
 
@@ -214,8 +212,7 @@
   const EMAIL_FIELD = "";  // entry.<number>
 
   // Carry the ad's ?utm_... tags into Stripe, so a deposit can be traced to its ad.
-  const deposit = document.getElementById("deposit");
-  if (deposit.href) deposit.href += location.search;
+  document.getElementById("deposit").href += location.search;
 
   document.getElementById("notify").addEventListener("submit", (event) => {
     event.preventDefault();
