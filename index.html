@@ -3,19 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>Crow Keeps: checked quotes, ready for your draft</title>
 <meta name="description" content="Photograph a passage in a printed book. Crow Keeps holds the exact words, the edition and the page, filed under the piece you are writing.">
-<!-- ponytail: test page, kept out of search results. Remove this line if the product goes ahead. -->
 <meta name="robots" content="noindex">
+<meta property="og:title" content="Crow Keeps: checked quotes, ready for your draft">
+<meta property="og:description" content="Photograph a passage in a printed book. Crow Keeps holds the exact words, the edition and the page, filed under the piece you are writing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crowkeeps.tech/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Ccircle cx='14' cy='14' r='11' fill='%231c2030'/%3E%3Cpath d='M22 8 39 13 23 19Z' fill='%231c2030'/%3E%3Ccircle cx='17' cy='11' r='2' fill='%23f8f9fb'/%3E%3C/svg%3E">
 <style>
   :root {
+    color-scheme: only light;
     --paper: oklch(98.4% 0.004 250);
     --ink: oklch(21% 0.02 262);
     --ink-soft: oklch(42% 0.02 262);
+    --ink-hover: oklch(31% 0.03 262);
+    --wash: oklch(94% 0.008 255);
     --rule: oklch(86% 0.01 255);
     --card: oklch(99% 0.008 95);
     --card-line: oklch(82% 0.045 240);
+    --card-top: oklch(62% 0.17 20);
+    --card-edge: oklch(87% 0.012 90);
+    --card-shadow: oklch(21% 0.02 262 / 0.09);
     --stamp: oklch(52% 0.2 27);
     /* ponytail: faces already on the reader's device, so the page makes no font request.
        The page is set like a book; the card is typed, as index cards were. */
@@ -23,13 +33,21 @@
     --typed: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace;
     --measure: 34rem;
   }
+  /* Browsers from before 2023 do not know oklch(). */
+  @supports not (color: oklch(0% 0 0)) {
+    :root {
+      --paper: #f8fafc; --ink: #131822; --ink-soft: #474d58; --ink-hover: #2a3040; --wash: #eaecf0;
+      --rule: #cdd1d8; --card: #fdfcf6; --card-line: #abc9df; --card-top: #d4575d; --card-edge: #d9d6cc;
+      --card-shadow: rgba(19, 24, 34, 0.09); --stamp: #c2181d;
+    }
+  }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
     font: 1.125rem/1.62 var(--book);
-    font-variant-numeric: oldstyle-nums;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
@@ -48,7 +66,7 @@
     align-items: start;
     padding-block: clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
   }
-  h1 { margin: 0; max-width: 11em; font-weight: 500; font-size: clamp(2.3rem, 5.6vw, 3.9rem); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+  h1 { margin: 0; font-weight: 500; font-size: clamp(2.3rem, 5.6vw, 3.2rem); line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
   .pitch p { margin: 1.4rem 0 0; }
   .btn {
     display: inline-block;
@@ -62,8 +80,8 @@
     border-radius: 2px;
     cursor: pointer;
   }
-  .btn:hover { background: oklch(31% 0.03 262); }
-  .pitch .small, .card figcaption, .terms, footer { font-size: 0.95rem; color: var(--ink-soft); }
+  .btn:hover { background: var(--ink-hover); }
+  .small, .card figcaption, footer { font-size: 0.95rem; color: var(--ink-soft); }
   .pitch .small { margin-top: 0.9rem; }
 
   /* The one picture on the page: a quote as a typed index card. */
@@ -73,14 +91,14 @@
     padding: 3.25rem 1.3rem 1.5rem 1.7rem;
     font: 0.96rem/1.7rem var(--typed);
     background:
-      linear-gradient(oklch(62% 0.17 20), oklch(62% 0.17 20)) 0 2.55rem / 100% 1.5px no-repeat,
+      linear-gradient(var(--card-top), var(--card-top)) 0 2.55rem / 100% 1.5px no-repeat,
       repeating-linear-gradient(transparent 0 calc(1.7rem - 1px), var(--card-line) calc(1.7rem - 1px) 1.7rem) 0 2.9rem / 100% calc(100% - 2.9rem) no-repeat,
       var(--card);
-    box-shadow: 0 0 0 1px oklch(87% 0.012 90), 0.3rem 0.45rem 0 -0.05rem oklch(21% 0.02 262 / 0.09);
+    box-shadow: 0 0 0 1px var(--card-edge), 0.3rem 0.45rem 0 -0.05rem var(--card-shadow);
     transform: rotate(1.4deg);
   }
   .card p, .card blockquote { margin: 0; }
-  .filed { position: absolute; top: 0.8rem; left: 1.7rem; right: 1.3rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; }
+  .filed { position: absolute; top: 0.8rem; left: 1.7rem; right: 1.3rem; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cite { margin-top: 1.7rem !important; }
   .stamp {
     display: inline-block;
@@ -89,9 +107,10 @@
     border: 2px solid currentColor;
     color: var(--stamp);
     font-weight: 700;
-    font-size: 0.8rem;
+    font-size: clamp(0.68rem, 3.4vw, 0.8rem);
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    white-space: nowrap;
     opacity: 0.86;
     transform: rotate(-3.5deg);
     filter: url(#worn);
@@ -102,26 +121,26 @@
   .text { max-width: var(--measure); padding-block: clamp(1.8rem, 4.5vw, 2.8rem); border-top: 1px solid var(--rule); }
   h2 { margin: 0 0 0.7rem; font-weight: 600; font-size: 1.3rem; line-height: 1.3; }
   .text p { margin: 0 0 0.9rem; }
-  .steps { margin: 0; padding-left: 1.5rem; }
-  .steps li { padding-left: 0.35rem; margin-bottom: 0.65rem; }
+  .steps, .promise { margin: 0; padding-left: 1.5rem; }
+  .steps li, .promise li { padding-left: 0.35rem; margin-bottom: 0.65rem; }
   .steps li::marker { color: var(--ink-soft); }
-  .text .btn { margin-top: 0.5rem; }
-  .terms { margin: 1.6rem 0 0; padding-left: 1.2rem; }
-  .terms li { margin-bottom: 0.5rem; }
+  .text .btn { margin-top: 0.6rem; }
+  .text .small { margin: 0.9rem 0 0; }
 
+  .notify { margin-top: clamp(2rem, 5vw, 2.8rem); }
   .notify form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .notify input { flex: 1 1 14rem; min-width: 0; padding: 0.75rem 0.9rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--ink); border-radius: 2px; }
-  .notify input::placeholder { color: oklch(60% 0.015 262); }
+  .notify input::placeholder { color: var(--ink-soft); opacity: 1; }
   .notify .btn { margin: 0; background: transparent; color: var(--ink); }
-  .notify .btn:hover { background: oklch(94% 0.008 255); }
+  .notify .btn:hover { background: var(--wash); }
   .notify output { display: block; min-height: 1.62em; margin-top: 0.7rem; font-style: italic; }
 
-  footer { max-width: 68rem; padding-block: 1.6rem 3rem; }
-  footer p { max-width: var(--measure); margin: 0 0 0.5rem; }
-  footer .wrap-rule { border-top: 1px solid var(--rule); max-width: var(--measure); padding-top: 1.6rem; }
+  footer { max-width: 68rem; padding-block: 0 3rem; }
+  footer div { max-width: var(--measure); border-top: 1px solid var(--rule); padding-top: 1.6rem; }
+  footer p { margin: 0 0 0.5rem; }
 
   @media (max-width: 54rem) {
-    .top { grid-template-columns: 1fr; }
+    .top { grid-template-columns: minmax(0, var(--measure)); }
     .card { max-width: 24rem; }
   }
 </style>
@@ -143,9 +162,9 @@
   <div class="top">
     <div class="pitch">
       <h1>Checked quotes, ready for your draft.</h1>
-      <p>Crow Keeps is for writers who quote printed books. You mark a passage in a paper book, and weeks later, when you are drafting, the book is back at the library. Crow Keeps holds the exact words, the edition and the page, filed under the piece they are for.</p>
+      <p>Crow Keeps is for writers who quote printed books. You mark a passage in a paper book, and weeks later, when you're drafting, the book is back at the library. Crow Keeps holds the exact words, the edition and the page, filed under the piece they're for.</p>
       <a class="btn" href="#reserve">Reserve with a $7 deposit</a>
-      <p class="small">It is not ready yet, and the deposit is refundable on <a href="#terms">the terms below</a>.</p>
+      <p class="small">It isn't built yet. If it isn't ready within 90 days of your deposit, you get the $7 back without asking.</p>
     </div>
 
     <figure class="card">
@@ -163,58 +182,51 @@
   <section class="text">
     <h2>How it works</h2>
     <ol class="steps">
-      <li>Photograph the passage. Point your phone at the page and choose the lines you want.</li>
-      <li>Check it once. The words appear beside your photo, so you can fix what the scan got wrong and add the edition and the page.</li>
-      <li>File it under a draft. Each quote sits with the piece it is for, next to your own note on why you kept it.</li>
-      <li>Paste it when you write. Copy the quote with its reference, and you will not need the book again.</li>
+      <li>Photograph the passage: point your phone at the page and choose the lines you want.</li>
+      <li>The words appear beside your photo. Check them once, fix what the scan got wrong, and add the edition and the page.</li>
+      <li>File the quote under the draft it's for, with your own note on why you kept it.</li>
+      <li>When you write, copy the quote with its reference. You won't need the book again.</li>
     </ol>
   </section>
 
   <section class="text" id="reserve">
     <h2>Reserve a place</h2>
-    <p>Crow Keeps is being built and will cost $7 a month. A refundable $7 deposit reserves your place and becomes your first month.</p>
-    <a class="btn" id="deposit" href="https://buy.stripe.com/fZu28sepe6L22Bl8TLf3a00">Reserve with a $7 deposit</a>
-    <ul class="terms" id="terms">
-      <li>Crow Keeps will be ready within 90 days of your deposit, or we refund it without being asked.</li>
-      <li>If you want it back sooner, write to <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a> and we refund it.</li>
-      <li>Stripe takes the payment under our company name, Lapas Po Lapo. We never see your card number.</li>
+    <p>Crow Keeps isn't built yet, and we're taking deposits to decide whether to build it. It will cost $7 a month. A refundable $7 deposit reserves your place and becomes your first month.</p>
+    <ul class="promise" id="terms">
+      <li>If we go ahead, Crow Keeps will be ready within 90 days of your deposit. If we don't, or we're late, we refund the $7 without being asked.</li>
+      <li>If you want it back sooner, write to <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a> and we'll refund it.</li>
     </ul>
-  </section>
+    <a class="btn" id="deposit" href="https://buy.stripe.com/fZu28sepe6L22Bl8TLf3a00">Pay the $7 deposit on Stripe</a>
+    <p class="small">Stripe takes the payment under our company name, Lapas Po Lapo. We never see your card number.</p>
 
-  <section class="text notify">
-    <h2>Or leave your email</h2>
-    <p>If you would rather not put money down, leave your email. We will write once, when Crow Keeps is ready.</p>
-    <form id="notify">
-      <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
-      <button class="btn" type="submit">Tell me</button>
-    </form>
-    <output id="notify-msg" for="email" aria-live="polite"></output>
+    <div class="notify">
+      <p>If you'd rather not put money down, leave your email and we'll write once, when Crow Keeps is ready.</p>
+      <form id="notify" action="https://docs.google.com/forms/d/e/1FAIpQLSfRPDxmYMotBDt_FOOTEw_mxxjT6xf7UWwGOhljW3-gIW0JTQ/formResponse" method="post">
+        <input id="email" name="entry.1045781291" type="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <button class="btn" type="submit">Email me once</button>
+      </form>
+      <output id="notify-msg" for="email" aria-live="polite"></output>
+    </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <div class="wrap-rule">
+  <div>
     <p>Crow Keeps is sold by MB Vtopia technologies, company code 307099408, Lithuania. Questions go to <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a>.</p>
     <p>We use your email for one message when Crow Keeps is ready, and for nothing else. The list is kept in a Google Form that only we can read. This page sets no cookies and loads no trackers.</p>
   </div>
 </footer>
 
 <script>
-  // The email list is a one-field Google Form. EMAIL_FIELD is the id of its Email question.
-  const EMAIL_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfRPDxmYMotBDt_FOOTEw_mxxjT6xf7UWwGOhljW3-gIW0JTQ/formResponse";
-  const EMAIL_FIELD = "entry.1045781291";
-
-  // Carry the ad's ?utm_... tags into Stripe, so a deposit can be traced to its ad.
-  document.getElementById("deposit").href += location.search;
-
-  document.getElementById("notify").addEventListener("submit", (event) => {
+  // The email list is a one-field Google Form. Without this script the form still posts to it directly.
+  const form = document.getElementById("notify");
+  const msg = document.getElementById("notify-msg");
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const body = new URLSearchParams({ [EMAIL_FIELD]: event.target.email.value });
-    // ponytail: no-cors hides the response, so a failed save still says thank you.
-    // Use a real endpoint if the list starts to matter.
-    fetch(EMAIL_ACTION, { method: "POST", mode: "no-cors", body });
-    event.target.reset();
-    document.getElementById("notify-msg").textContent = "Thank you. We will send one email when it is ready.";
+    // no-cors: the reply cannot be read, so only a request that fails to send shows as an error.
+    fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+      .then(() => { form.reset(); msg.textContent = "Thank you. We'll send one email when it's ready."; })
+      .catch(() => { msg.textContent = "That didn't go through. Please try again."; });
   });
 </script>
 </body>
