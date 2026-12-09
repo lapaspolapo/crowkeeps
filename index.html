@@ -203,13 +203,13 @@
 
 <footer class="wrap">
   <p>Crow Keeps is sold by MB Vtopia technologies, company code 307099408, Lithuania. Questions: <a href="mailto:info@lapaspolapo.lt">info@lapaspolapo.lt</a>.</p>
-  <p>We use your email for one message when Crow Keeps is ready, and for nothing else. This page sets no cookies and loads no trackers.</p>
+  <p>We use your email for one message when Crow Keeps is ready, and for nothing else. The list is kept in a Google Form that only we can read. This page sets no cookies and loads no trackers.</p>
 </footer>
 
 <script>
-  // Fill these two in when the Google Form exists. Until then the email form says it is not open.
-  const EMAIL_ACTION = ""; // https://docs.google.com/forms/d/e/<id>/formResponse
-  const EMAIL_FIELD = "";  // entry.<number>
+  // The email list is a one-field Google Form. EMAIL_FIELD is the id of its Email question.
+  const EMAIL_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSfRPDxmYMotBDt_FOOTEw_mxxjT6xf7UWwGOhljW3-gIW0JTQ/formResponse";
+  const EMAIL_FIELD = "entry.1045781291";
 
   // Carry the ad's ?utm_... tags into Stripe, so a deposit can be traced to its ad.
   document.getElementById("deposit").href += location.search;
@@ -217,7 +217,6 @@
   document.getElementById("notify").addEventListener("submit", (event) => {
     event.preventDefault();
     const msg = document.getElementById("notify-msg");
-    if (!EMAIL_ACTION) { msg.textContent = "The list is not open yet."; return; }
     const body = new URLSearchParams({ [EMAIL_FIELD]: event.target.email.value });
     // ponytail: no-cors hides the response, so a failed save still says thank you.
     // Use a real endpoint if the list starts to matter.
